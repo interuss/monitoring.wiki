@@ -10,6 +10,16 @@ The aim of this page is to compile a list of enhancements needed on the automate
 Requirements SCD0050-SCD0070 specify that if a first USS plans, activates or modifies a planned or activated intent, that conflicts with another intent of equal priority from a second USS, and that this conflict is permitted, then the first USS must send a notification to the second USS.  
 At the moment the testing interfaces do not allow checking that this notification has been properly sent.
 
+## Report if regulation allows for equal-priority conflicts
+
+As per 1.12.2 of the standard, established regulations can allow or not conflicting intents if they are of equal priority.
+As such, different requirements apply to the USS depending on whether or not those conflicts are permitted:
+- If they are not permitted: requirements SCD0035-SCD0050 apply
+- If they are permitted: requirements SCD0055-SCD0070 apply (see above sections on this subject).
+
+The knowledge of which set of requirements apply to an USS is needed for the automated testing.
+This could e.g. be reported through the `/capabilities` endpoint.
+Or this could also be a property of the `flight_planner` ressource.
 
 # RID interfaces
 [RID Injection Automated Testing Interface OpenAPI Definition](https://github.com/interuss/automated_testing_interfaces/blob/main/rid/v1/injection.yaml)  
